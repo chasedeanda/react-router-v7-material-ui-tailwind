@@ -1,6 +1,19 @@
-import { type RouteConfig, index, route } from '@react-router/dev/routes';
+import {
+  type RouteConfig,
+  index,
+  route,
+  layout,
+} from '@react-router/dev/routes';
 
 export default [
-  index('routes/home.tsx'),
-  route('/.well-known/appspecific/com.chrome.devtools.json', 'routes/404.tsx'),
+  layout('layouts/Unauthenticated.tsx', [
+    route('login', 'routes/Login.tsx'),
+    route('forgot-password', 'routes/ForgotPassword.tsx'),
+  ]),
+  layout('layouts/Authenticated.tsx', [
+    index('routes/Dashboard.tsx'),
+    route('user-settings', 'routes/UserSettings.tsx'),
+    route('admin-settings', 'routes/AdminSettings.tsx'),
+  ]),
+  route('*', 'routes/404.tsx'),
 ] satisfies RouteConfig;

@@ -1,3 +1,3 @@
 export default function NotFound() {
-  return <div>Not Found</div>;
+  throw new Response('Page not found', { status: 404 });
 }
