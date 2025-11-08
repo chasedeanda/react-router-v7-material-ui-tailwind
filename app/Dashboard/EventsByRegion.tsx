@@ -33,7 +33,7 @@ export default function EventsByRegion({ events }: { events: Earthquake[] }) {
   return (
     <div>
       {chartData.dataset.length > 0 ? (
-        <div className="bg-white p-8 border border-gray-200 rounded-lg">
+        <div>
           <BarChart
             xAxis={chartData.xAxis}
             series={chartData.series}

@@ -28,7 +28,7 @@ export default function EventsByTime({ events }: { events: Earthquake[] }) {
   }, [byTime]);
   console.log(byTime);
   return (
-    <div className="bg-white p-8 rounded-lg border border-gray-200">
+    <div>
       <BarChart
         xAxis={chartData.xAxis}
         series={chartData.series}

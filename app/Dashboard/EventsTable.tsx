@@ -2,21 +2,34 @@ import type { Earthquake } from "~/types";
 import { DataGrid, type GridRowsProp, type GridColDef } from "@mui/x-data-grid";
 
 export default function EventsTable({ events }: { events: Earthquake[] }) {
-  const columnDef: GridColDef[] = [
-    { field: "unid", headerName: "Event ID" },
-    { field: "time", headerName: "Time" },
-  ];
+  const eventColumns: Record<keyof Earthquake, string> = {
+    ev_unid: "ID",
+    ev_event_time: "Event Time",
+    ev_latitude: "Latitude",
+    ev_longitude: "Longitude",
+    ev_mag_type: "Type",
+    ev_mag_value: "Magnitude",
+    ev_depth: "Depth",
+    ev_region: "Region",
+    ev_nbtestimonies: "Testimonies Count",
+  };
 
-  const byColumn: GridRowsProp = events.map((value: Earthquake, i) => ({
+  const columnDef: GridColDef[] = Object.entries(eventColumns).map(
+    ([key, label]) => ({
+      field: key,
+      headerName: label,
+      flex: 1,
+    })
+  );
+
+  const byColumn: GridRowsProp = events.map((event: Earthquake, i) => ({
     id: i,
-    unid: value.ev_unid,
-    time: value.ev_event_time,
+    ...event,
   }));
 
   return (
-    <div className="bg-white p-8 rounded-lg border border-gray-200">
-      <h3 className="text-lg font-medium mb-4">Events Table</h3>
-      <DataGrid rows={byColumn} columns={columnDef} />
+    <div>
+      <DataGrid rows={byColumn} columns={columnDef} sx={{ border: 0 }} />
     </div>
   );
 }
