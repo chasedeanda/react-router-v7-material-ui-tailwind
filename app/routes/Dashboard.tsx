@@ -8,14 +8,20 @@ import TotalEventsStatistic from "~/Dashboard/TotalEventsStatistic";
 import AvgMagnitudeStatistic from "~/Dashboard/AvgMagnitudeStatistic";
 import ActiveRegionStatistic from "~/Dashboard/ActiveRegionStatistic";
 import RealTimeStatistic from "~/Dashboard/RealTimeStatistic";
+import { useSearchParams } from "react-router";
+import PeriodFilter from "~/Dashboard/PeriodFilter";
+import DashboardSkeleton from "~/Dashboard/DashboardSkeleton";
 
 export default function Dashboard() {
+  const [searchParams] = useSearchParams();
+  const period = searchParams.get("period") || "7d";
+
   const { data, error, isLoading } = useQuery<Earthquake[]>({
-    queryKey: ["fetchSeismicData"],
-    queryFn: fetchSeismicData,
+    queryKey: ["fetchSeismicData", { period }],
+    queryFn: () => fetchSeismicData({ period }),
   });
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <DashboardSkeleton />;
   }
   if (error || !data) {
     return <div>Error loading data: {error?.message}</div>;
@@ -25,6 +31,9 @@ export default function Dashboard() {
       Dashboard should show current Activity, realtime line graph using
       websocket, charts for current past 7 days, table with all results,
       pagination calls api
+      <div>
+        <PeriodFilter />
+      </div>
       <div className="flex gap-8 flex-wrap *:flex-1">
         <TotalEventsStatistic events={data} />
         <AvgMagnitudeStatistic events={data} />

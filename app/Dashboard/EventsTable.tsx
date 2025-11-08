@@ -3,15 +3,13 @@ import { DataGrid, type GridRowsProp, type GridColDef } from "@mui/x-data-grid";
 
 export default function EventsTable({ events }: { events: Earthquake[] }) {
   const eventColumns: Record<keyof Earthquake, string> = {
-    ev_unid: "ID",
-    ev_event_time: "Event Time",
-    ev_latitude: "Latitude",
-    ev_longitude: "Longitude",
-    ev_mag_type: "Type",
-    ev_mag_value: "Magnitude",
-    ev_depth: "Depth",
-    ev_region: "Region",
-    ev_nbtestimonies: "Testimonies Count",
+    id: "ID",
+    time: "Event Time",
+    latitude: "Latitude",
+    longitude: "Longitude",
+    magnitude: "Magnitude",
+    depth: "Depth",
+    region: "Region",
   };
 
   const columnDef: GridColDef[] = Object.entries(eventColumns).map(
@@ -22,10 +20,7 @@ export default function EventsTable({ events }: { events: Earthquake[] }) {
     })
   );
 
-  const byColumn: GridRowsProp = events.map((event: Earthquake, i) => ({
-    id: i,
-    ...event,
-  }));
+  const byColumn: GridRowsProp = events;
 
   return (
     <div>

@@ -10,12 +10,12 @@ export function useSeismicCharts(events: Earthquake[]) {
         count: number;
       };
     }>((data, event) => {
-      const { ev_region, ev_mag_value } = event;
-      data[ev_region] ??= { avgMagnitude: 0, totalMagnitude: 0, count: 0 };
-      data[ev_region].count++;
-      data[ev_region].totalMagnitude += parseFloat(ev_mag_value);
-      data[ev_region].avgMagnitude =
-        data[ev_region].totalMagnitude / data[ev_region].count;
+      const { region, magnitude } = event;
+      data[region] ??= { avgMagnitude: 0, totalMagnitude: 0, count: 0 };
+      data[region].count++;
+      data[region].totalMagnitude += magnitude;
+      data[region].avgMagnitude =
+        data[region].totalMagnitude / data[region].count;
       return data;
     }, {});
     const byRegion: {
@@ -33,10 +33,7 @@ export function useSeismicCharts(events: Earthquake[]) {
     const byTime = events.reduce<{ time: string; count: number }[]>(
       (acc, event) => {
         // Replace UTC with Z to make it ISO 8601 compliant for Date parsing
-        const date = new Date(
-          Date.parse(event.ev_event_time.replace(" UTC", "Z"))
-        );
-        const time = date.getHours().toString().padStart(2, "0") + ":00";
+        const time = event.time.getHours().toString().padStart(2, "0") + ":00";
         const existing = acc.find((item) => item.time === time);
         if (existing) {
           existing.count++;
@@ -51,16 +48,14 @@ export function useSeismicCharts(events: Earthquake[]) {
 
     const avgMagnitude =
       events.length > 0
-        ? events.reduce((sum, e) => sum + parseFloat(e.ev_mag_value), 0) /
-          events.length
+        ? events.reduce((sum, e) => sum + e.magnitude, 0) / events.length
         : 0;
 
     // Real-time (events in the last minute)
     const now = new Date();
     const oneMinuteAgo = new Date(now.getTime() - 60 * 1000);
     const realTimeEvents = events.filter((e) => {
-      const time = new Date(e.ev_event_time.replace(" UTC", "Z"));
-      return time >= oneMinuteAgo && time <= now;
+      return e.time >= oneMinuteAgo && e.time <= now;
     }).length;
 
     // Most active region
@@ -93,7 +88,7 @@ export function useSeismicCharts(events: Earthquake[]) {
 }
 
 /*
-#ev_unid|ev_event_time|ev_latitude|ev_longitude|ev_mag_type|ev_mag_value|ev_depth|ev_region|ev_nbtestimonies
+#ev_unid|time|ev_latitude|ev_longitude|ev_mag_type|magnitude|ev_depth|region|ev_nbtestimonies
 20251108_0000177|2025-11-08T11:26:43.100 UTC|38.344|27.150|ml|2.1|8.1|WESTERN TURKEY|1
 20251108_0000137|2025-11-08T08:56:35.000 UTC|3.290|117.760|m|4.2|10|KALIMANTAN, INDONESIA|1
 20251108_0000080|2025-11-08T05:55:52.990 UTC|38.109|20.416|ml|2.5|19|GREECE|1
