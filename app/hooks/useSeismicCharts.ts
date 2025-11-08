@@ -45,9 +45,50 @@ export function useSeismicCharts(events: Earthquake[]) {
         }
         return acc;
       },
-      hours
+      [...hours]
     );
-    return { byTime, byRegion };
+    const totalEvents = events.length;
+
+    const avgMagnitude =
+      events.length > 0
+        ? events.reduce((sum, e) => sum + parseFloat(e.ev_mag_value), 0) /
+          events.length
+        : 0;
+
+    // Real-time (events in the last minute)
+    const now = new Date();
+    const oneMinuteAgo = new Date(now.getTime() - 60 * 1000);
+    const realTimeEvents = events.filter((e) => {
+      const time = new Date(e.ev_event_time.replace(" UTC", "Z"));
+      return time >= oneMinuteAgo && time <= now;
+    }).length;
+
+    // Most active region
+    const mostActiveRegion = byRegion.reduce(
+      (max, r) => (r.count > max.count ? r : max),
+      { region: "N/A", count: 0, avgMagnitude: 0, totalMagnitude: 0 }
+    );
+
+    // Sparkline trends
+    const sparklineEventTrend = byTime.slice(-10).map((t) => t.count);
+    const sparklineMagnitudeTrend = byRegion
+      .slice(0, 10)
+      .map((r) => r.avgMagnitude);
+
+    return {
+      byTime,
+      byRegion,
+      metrics: {
+        totalEvents,
+        avgMagnitude,
+        realTimeEvents,
+        mostActiveRegion,
+        trends: {
+          eventTrend: sparklineEventTrend,
+          magnitudeTrend: sparklineMagnitudeTrend,
+        },
+      },
+    };
   }, [events]);
 }
 

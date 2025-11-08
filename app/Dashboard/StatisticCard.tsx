@@ -5,7 +5,7 @@ export default function StatisticCard({
   delta,
 }: {
   label: string;
-  value?: number;
+  value?: string | number;
   icon: React.ReactNode;
   delta?: number;
 }) {
