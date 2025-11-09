@@ -11,14 +11,16 @@ import RealTimeStatistic from "~/Dashboard/RealTimeStatistic";
 import { useSearchParams } from "react-router";
 import PeriodFilter from "~/Dashboard/PeriodFilter";
 import DashboardSkeleton from "~/Dashboard/DashboardSkeleton";
+import LocationFilter from "~/Dashboard/LocationFilter";
 
 export default function Dashboard() {
   const [searchParams] = useSearchParams();
-  const period = searchParams.get("period") || "7d";
+  const period = searchParams.get("period") || "1";
+  const location = searchParams.get("location");
 
   const { data, error, isLoading } = useQuery<Earthquake[]>({
-    queryKey: ["fetchSeismicData", { period }],
-    queryFn: () => fetchSeismicData({ period }),
+    queryKey: ["fetchSeismicData", { period, location }],
+    queryFn: () => fetchSeismicData({ period, location }),
   });
   if (isLoading) {
     return <DashboardSkeleton />;
@@ -28,10 +30,8 @@ export default function Dashboard() {
   }
   return (
     <div className="flex flex-col gap-8">
-      Dashboard should show current Activity, realtime line graph using
-      websocket, charts for current past 7 days, table with all results,
-      pagination calls api
-      <div>
+      <div className="flex w-full gap-4 items-center justify-end">
+        <LocationFilter />
         <PeriodFilter />
       </div>
       <div className="flex gap-8 flex-wrap *:flex-1">

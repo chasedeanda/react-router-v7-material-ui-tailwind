@@ -4,8 +4,10 @@ import type { Earthquake } from "~/types";
 
 export const fetchSeismicData = async ({
   period,
+  location,
 }: {
   period: string;
+  location?: string | null;
 }): Promise<Earthquake[]> => {
   const requestURL = new URL(
     "https://www.seismicportal.eu/fdsnws/event/1/query"
@@ -15,9 +17,17 @@ export const fetchSeismicData = async ({
   const end = new Date();
   const start = new Date();
   start.setDate(end.getDate() - parseInt(period));
-
   requestURL.searchParams.append("start", start.toISOString());
   requestURL.searchParams.append("end", end.toISOString());
+
+  if (location && location !== "global") {
+    const [lat, lon] = location.split(",").map(Number);
+    requestURL.searchParams.append("lat", lat.toString());
+    requestURL.searchParams.append("lon", lon.toString());
+
+    requestURL.searchParams.append("maxradius", "5");
+    requestURL.searchParams.append("minradius", "0.1");
+  }
 
   type Feature = {
     id: string;
@@ -38,6 +48,7 @@ export const fetchSeismicData = async ({
     type: string;
   };
   const response = await fetch(requestURL.toString());
+  if (!response.json) return [];
   const data: ResponseData = await response.json();
 
   return data.features.map((feature) => ({
