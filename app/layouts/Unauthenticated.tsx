@@ -1,6 +1,7 @@
-import { Outlet } from 'react-router';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import TopographyIcon from '~/assets/topography.svg';
+import { Outlet } from "react-router";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import TopographyIcon from "~/assets/topography.svg";
+import Logo from "~/Sidebar/Logo";
 
 export default function UnauthenticatedLayout() {
   return (
@@ -13,14 +14,12 @@ export default function UnauthenticatedLayout() {
           className="hidden md:flex flex-col bg-blue-900 flex-1 items-center justify-center gap-4 px-4 relative"
           style={{
             backgroundImage: `url(${TopographyIcon})`,
-            backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'center',
-            backgroundSize: 'cover',
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "center",
+            backgroundSize: "cover",
           }}
         >
-          <h2 className="text-3xl text-white text-center">
-            Seismic Activity Dashboard
-          </h2>
+          <Logo className="text-white" />
           <div className="text-gray-400">
             <a href="https://github.com/chasedeanda" className="flex gap-1">
               <GitHubIcon />
