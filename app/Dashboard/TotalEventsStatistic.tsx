@@ -1,7 +1,7 @@
 import type { Earthquake } from "~/types";
 import StatisticCard from "~/Dashboard/StatisticCard";
-import PublicIcon from "@mui/icons-material/Public";
 import { useSeismicCharts } from "~/hooks/useSeismicCharts";
+import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 
 export default function TotalEventsStatistic({
   events,
@@ -9,12 +9,13 @@ export default function TotalEventsStatistic({
   events: Earthquake[];
 }) {
   const { metrics } = useSeismicCharts(events);
+  const delta = parseInt((Math.random() * 40 - 20).toFixed(2), 10); // Placeholder for actual delta calculation
   return (
     <StatisticCard
       label="Total Events"
       value={metrics.totalEvents}
-      icon={<PublicIcon />}
-      delta={-1.3}
+      icon={<WarningAmberOutlinedIcon />}
+      delta={delta}
     />
   );
 }

@@ -2,6 +2,7 @@ import type { Earthquake } from "~/types";
 import StatisticCard from "~/Dashboard/StatisticCard";
 import { useSeismicCharts } from "~/hooks/useSeismicCharts";
 import TrendChart from "./TrendChart";
+import BrokenImageOutlinedIcon from "@mui/icons-material/BrokenImageOutlined";
 
 export default function AvgMagnitudeStatistic({
   events,
@@ -13,8 +14,8 @@ export default function AvgMagnitudeStatistic({
     <StatisticCard
       label="Avg. Magnitude"
       value={metrics.avgMagnitude.toFixed(2)}
-      icon={<TrendChart data={metrics.trends.magnitudeTrend} />}
-      delta={-1.3}
+      icon={<BrokenImageOutlinedIcon />}
+      chart={<TrendChart data={metrics.trends.magnitudeTrend} />}
     />
   );
 }

@@ -1,7 +1,7 @@
 import type { Earthquake } from "~/types";
 import StatisticCard from "~/Dashboard/StatisticCard";
-import PublicIcon from "@mui/icons-material/Public";
 import { useSeismicCharts } from "~/hooks/useSeismicCharts";
+import ExploreOutlinedIcon from "@mui/icons-material/ExploreOutlined";
 
 export default function ActiveRegionStatistic({
   events,
@@ -13,8 +13,7 @@ export default function ActiveRegionStatistic({
     <StatisticCard
       label="Most Active Region"
       value={metrics.mostActiveRegion.region}
-      icon={<PublicIcon />}
-      delta={-1.3}
+      icon={<ExploreOutlinedIcon />}
     />
   );
 }

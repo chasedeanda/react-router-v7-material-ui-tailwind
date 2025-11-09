@@ -30,20 +30,26 @@ export function useSeismicCharts(events: Earthquake[]) {
     const hours = Array.from({ length: 24 }, (_, i) => i++)
       .map((hour) => hour.toString().padStart(2, "0") + ":00")
       .map((time) => ({ time, count: 0 }));
-    const byTime = events.reduce<{ time: string; count: number }[]>(
-      (acc, event) => {
-        // Replace UTC with Z to make it ISO 8601 compliant for Date parsing
-        const time = event.time.getHours().toString().padStart(2, "0") + ":00";
-        const existing = acc.find((item) => item.time === time);
-        if (existing) {
-          existing.count++;
-        } else {
-          acc.push({ time, count: 1 });
-        }
-        return acc;
-      },
-      [...hours]
-    );
+    const sortByHour = (
+      data: Earthquake[]
+    ): { time: string; count: number }[] => {
+      return data.reduce<{ time: string; count: number }[]>(
+        (acc, event) => {
+          // Replace UTC with Z to make it ISO 8601 compliant for Date parsing
+          const time =
+            event.time.getHours().toString().padStart(2, "0") + ":00";
+          const existing = acc.find((item) => item.time === time);
+          if (existing) {
+            existing.count++;
+          } else {
+            acc.push({ time, count: 1 });
+          }
+          return acc;
+        },
+        [...hours]
+      );
+    };
+    const byTime = sortByHour(events);
     const totalEvents = events.length;
 
     const avgMagnitude =
@@ -64,17 +70,22 @@ export function useSeismicCharts(events: Earthquake[]) {
       { region: "N/A", count: 0, avgMagnitude: 0, totalMagnitude: 0 }
     );
 
+    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const recentEvents = events.filter((event) => {
+      const eventDate = new Date(event.time); // parse ISO string
+      return eventDate >= oneDayAgo && eventDate <= now;
+    });
+
     // Sparkline trends
-    const sparklineEventTrend = byTime.slice(-10).map((t) => t.count);
-    const sparklineMagnitudeTrend = byRegion
-      .slice(0, 10)
-      .map((r) => r.avgMagnitude);
+    const sparklineEventTrend = sortByHour(recentEvents).map((r) => r.count);
+    const sparklineMagnitudeTrend = byRegion.map((r) => r.avgMagnitude).sort();
 
     return {
       byTime,
       byRegion,
       metrics: {
         totalEvents,
+        recentEvents: recentEvents.length,
         avgMagnitude,
         realTimeEvents,
         mostActiveRegion,

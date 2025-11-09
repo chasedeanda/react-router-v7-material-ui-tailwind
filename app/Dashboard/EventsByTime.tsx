@@ -26,7 +26,6 @@ export default function EventsByTime({ events }: { events: Earthquake[] }) {
       dataset: byTime,
     });
   }, [byTime]);
-  console.log(byTime);
   return (
     <div>
       <BarChart

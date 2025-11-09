@@ -1,4 +1,4 @@
-import { MenuItem, Select } from "@mui/material";
+import { MenuItem, Select, type SelectChangeEvent } from "@mui/material";
 import { useSearchParams } from "react-router";
 
 export default function Dashboard() {
@@ -6,15 +6,16 @@ export default function Dashboard() {
 
   const period = parseInt(searchParams.get("period") || "7", 10);
 
-  const handlePeriodChange = (e) => {
+  const handlePeriodChange = (e: SelectChangeEvent<number>) => {
     setSearchParams((prev) => {
-      prev.set("period", e.target.value);
+      prev.set("period", e.target.value.toString());
       return prev;
     });
   };
 
   return (
     <Select
+      size="small"
       value={period}
       onChange={handlePeriodChange}
       className="rounded-lg bg-white"
