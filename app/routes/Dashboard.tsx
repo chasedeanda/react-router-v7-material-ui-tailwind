@@ -28,20 +28,28 @@ export default function Dashboard() {
   if (error || !data) {
     return <div>Error loading data: {error?.message}</div>;
   }
+
+  const locationLabel = location && location !== "global" ? `Local` : "Global";
+  const title = `${locationLabel} Seismic Activity - Past ${period} Day${period === "1" ? "" : "s"}`;
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex gap-8 flex-wrap *:flex-1">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 *:flex-1">
         <TotalEventsStatistic events={data} />
         <AvgMagnitudeStatistic events={data} />
         <ActiveRegionStatistic events={data} />
         <RealTimeStatistic events={data} />
       </div>
       <div className="bg-white p-8 rounded-lg border border-gray-200 flex flex-col gap-8">
-        <div className="flex w-full gap-4 items-center justify-end">
-          <LocationFilter />
-          <PeriodFilter />
+        <div className="flex flex-col md:flex-row items-start justify-between">
+          <h2 className="text-xl font-semibold mb-4 whitespace-nowrap text-gray-900">
+            {title}
+          </h2>
+          <div className="flex flex-wrap w-full gap-2 md:gap-4 items-center md:justify-end">
+            <LocationFilter />
+            <PeriodFilter />
+          </div>
         </div>
-        <div className="flex gap-8 *:flex-1">
+        <div className="flex flex-col md:flex-row gap-8 *:flex-1">
           <EventsByTime events={data} />
           <EventsByRegion events={data} />
         </div>

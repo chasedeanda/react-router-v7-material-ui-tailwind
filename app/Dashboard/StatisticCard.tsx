@@ -18,7 +18,7 @@ export default function StatisticCard({
       ? "bg-green-100 text-green-600"
       : "bg-red-100 text-red-600";
   return (
-    <div className="rounded-lg border border-gray-200 py-4 px-6 bg-white flex flex-col gap-4 w-3/12">
+    <div className="rounded-lg border border-gray-200 py-4 px-6 bg-white flex flex-col gap-4 overflow-hidden">
       <div className="text-gray-500 text-sm">{label}</div>
       <div className="flex items-center justify-between gap-8 h-full">
         <div className="flex items-center gap-2">
@@ -33,7 +33,7 @@ export default function StatisticCard({
             <div className={`rounded-lg p-1 font-semibold ${deltaClass}`}>
               {deltaLabel}
             </div>
-            <div className="text-gray-500">vs previous</div>
+            <div className="text-gray-500 hidden md:block">vs previous</div>
           </div>
         ) : null}
       </div>

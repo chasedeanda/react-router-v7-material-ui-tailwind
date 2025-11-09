@@ -7,7 +7,7 @@ import Logo from "./Logo";
 
 export default function Sidebar() {
   const linkClasses = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg p-2 flex items-center gap-2 ${
+    `rounded-lg p-2 flex items-center gap-2 text-sm ${
       isActive
         ? "text-blue-600 font-medium bg-blue-100"
         : "text-gray-600 hover:text-gray-700 hover:bg-gray-100"
