@@ -1,17 +1,17 @@
-// import { redirect } from 'react-router';
-// import { userContext } from '~/context';
-// import { getSession } from '~/sessions.server';
+import { redirect } from "react-router";
+import type { User } from "~/types";
 
-export const requireAuth = async () => {
-  // const session = await getSession(request);
-  // const userId = session.get('userId');
+export const requireAuth = ({ request }: { request: Request }) => {
+  // Check for user-auth cookie
+  const cookieHeader = request.headers.get("cookie") || "";
+  const cookies = Object.fromEntries(
+    cookieHeader.split("; ").map((cookieStr) => cookieStr.split("="))
+  );
+  const user: User = JSON.parse(cookies["user-auth"] || "null");
 
-  // if (!userId) {
-  //   throw redirect('/login');
-  // }
+  if (!user || !user.authToken) {
+    throw redirect(`/login`);
+  }
 
-  console.log('Authenticated user');
-
-  // const user = await getUserById(userId);
-  // context.set(userContext, user);
+  return null;
 };

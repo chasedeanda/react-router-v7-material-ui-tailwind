@@ -1,7 +1,7 @@
-import Button from '@mui/material/Button';
-import GoogleIcon from '@mui/icons-material/Google';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import LoginForm from '~/LoginForm/LoginForm';
+import Button from "@mui/material/Button";
+import GoogleIcon from "@mui/icons-material/Google";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LoginForm from "~/LoginForm/LoginForm";
 
 export default function Login() {
   return (

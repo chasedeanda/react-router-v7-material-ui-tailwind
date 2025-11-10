@@ -4,10 +4,11 @@ import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined
 import MiscellaneousServicesOutlinedIcon from "@mui/icons-material/MiscellaneousServicesOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import Logo from "./Logo";
+import { Form } from "react-router";
 
 export default function Sidebar() {
   const linkClasses = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg p-2 flex items-center gap-2 text-sm ${
+    `rounded-lg p-2 flex items-center gap-2 text-sm w-full cursor-pointer ${
       isActive
         ? "text-blue-600 font-medium bg-blue-100"
         : "text-gray-600 hover:text-gray-700 hover:bg-gray-100"
@@ -28,10 +29,12 @@ export default function Sidebar() {
           <MiscellaneousServicesOutlinedIcon />
           Admin Settings
         </NavLink>
-        <NavLink to="/login" end className={linkClasses}>
-          <LogoutOutlinedIcon />
-          Logout
-        </NavLink>
+        <Form method="post" action="/logout">
+          <button type="submit" className={linkClasses({ isActive: false })}>
+            <LogoutOutlinedIcon />
+            Logout
+          </button>
+        </Form>
       </nav>
     </aside>
   );

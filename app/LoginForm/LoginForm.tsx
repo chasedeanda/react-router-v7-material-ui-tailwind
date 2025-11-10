@@ -1,10 +1,10 @@
-import { Link, useNavigate, Form } from 'react-router';
-import Button from '@mui/material/Button';
-import TextField from '@mui/material/TextField';
-import Checkbox from '@mui/material/Checkbox';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import { useMutation } from '@tanstack/react-query';
-import type { User } from '~/types';
+import { Link, Form, useNavigate } from "react-router";
+import Button from "@mui/material/Button";
+import TextField from "@mui/material/TextField";
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import { useMutation } from "@tanstack/react-query";
+import type { User } from "~/types";
 
 export default function LoginForm() {
   const navigate = useNavigate();
@@ -13,15 +13,20 @@ export default function LoginForm() {
       event.preventDefault();
       // return fetch('/api', new FormData(event.target));
       // simulate API call here
-      localStorage.setItem(
-        'user-auth',
-        JSON.stringify({
-          id: 1,
-          fullName: 'Test User',
-          authToken: '--',
-        } as User)
-      );
-      navigate('/');
+      const form = event.target as HTMLFormElement;
+      const email = (form.elements.namedItem("email") as HTMLInputElement)
+        .value;
+      const user: User = {
+        id: 1,
+        name: email,
+        authToken: Date.now().toString(),
+      };
+      // Set user auth cookie
+      document.cookie = `user-auth=${JSON.stringify(user)}; path=/; max-age=86400`; // 1 day
+      return navigate("/");
+    },
+    onSuccess: () => {
+      navigate("/", { replace: true });
     },
   });
 

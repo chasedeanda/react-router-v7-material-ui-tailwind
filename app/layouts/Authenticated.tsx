@@ -1,12 +1,11 @@
 // Inspired by https://react-demo.tailadmin.com/analytics
-import { Outlet } from "react-router";
+import { Outlet, type LoaderFunction } from "react-router";
 import Sidebar from "~/Sidebar/Sidebar";
 import AppHeader from "~/AppHeader/AppHeader";
 import { requireAuth } from "~/middleware/auth";
 
-export async function loader() {
-  await requireAuth();
-}
+// Check for user auth on each page load
+export const loader: LoaderFunction = requireAuth;
 
 export default function Authenticated() {
   return (
