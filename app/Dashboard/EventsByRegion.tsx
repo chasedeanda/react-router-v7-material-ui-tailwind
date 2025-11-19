@@ -1,18 +1,32 @@
-import { useSeismicCharts } from "~/hooks/useSeismicCharts";
 import { BarChart, type BarChartProps } from "@mui/x-charts/BarChart";
 import { useEffect, useState } from "react";
-import type { AxisConfig, DatasetElementType } from "@mui/x-charts/internals";
-import type { Earthquake } from "~/types";
+import CONSTANTS from "~/Constants";
 
-export default function EventsByRegion({ events }: { events: Earthquake[] }) {
-  const { byRegion } = useSeismicCharts(events);
-
-  const [chartData, setChartData] = useState<{
-    series: BarChartProps.Series<DatasetElementType<string | number>>[];
-    dataset: DatasetElementType<string | number>[];
-    xAxis: AxisConfig<"band">[];
-  }>({ series: [], dataset: [], xAxis: [] });
+export default function EventsByRegion({
+  data,
+}: {
+  data: {
+    region: string;
+    avgMagnitude: number;
+    totalMagnitude: number;
+    count: number;
+  }[];
+}) {
+  const [chartData, setChartData] = useState<BarChartProps>({
+    series: [],
+    dataset: [],
+    xAxis: [],
+  });
   useEffect(() => {
+    const totalMagnitude = data.map((region) => region.totalMagnitude);
+    const avgTotalMagnitude =
+      totalMagnitude.reduce((sum, n) => sum + n, 0) / totalMagnitude.length;
+    const limitedData = data.map((d) => ({
+      ...d,
+      totalMagnitude: Math.min(d.totalMagnitude, avgTotalMagnitude),
+      avgMagnitude: Math.min(d.avgMagnitude, avgTotalMagnitude),
+      count: Math.min(d.count, avgTotalMagnitude),
+    }));
     setChartData({
       series: [
         { dataKey: "avgMagnitude", label: "Average Magnitude" },
@@ -25,20 +39,29 @@ export default function EventsByRegion({ events }: { events: Earthquake[] }) {
           dataKey: "region",
           scaleType: "band",
           label: "Region",
-        } as AxisConfig<"band">,
+        },
       ],
-      dataset: byRegion,
+      yAxis: [
+        {
+          min: 0,
+          max: avgTotalMagnitude,
+        },
+      ],
+      dataset: limitedData,
     });
-  }, [byRegion]);
+  }, [data]);
   return (
     <div>
-      {chartData.dataset.length > 0 ? (
+      {chartData.dataset && chartData.dataset.length > 0 ? (
         <div>
           <BarChart
             xAxis={chartData.xAxis}
+            yAxis={chartData.yAxis}
             series={chartData.series}
             dataset={chartData.dataset}
             height={400}
+            borderRadius={4}
+            colors={CONSTANTS.COLOR_PALLETTE}
           />
         </div>
       ) : (

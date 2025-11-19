@@ -1,19 +1,21 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
 import Button from "@mui/material/Button";
 import ButtonGroup from "@mui/material/ButtonGroup";
 import RoomIcon from "@mui/icons-material/Room";
 import PublicIcon from "@mui/icons-material/Public";
 
-export default function LocationFilter() {
+export default function LocationFilter({
+  location,
+  onChange,
+}: {
+  location: string;
+  onChange: (period: string) => void;
+}) {
   const [coords, setCoords] = useState<{
     latitude: number;
     longitude: number;
     accuracy: number;
   } | null>(null);
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const location = searchParams.get("location");
   useEffect(() => {
     if (!("geolocation" in navigator)) {
       console.warn("Geolocation not available");
@@ -34,13 +36,9 @@ export default function LocationFilter() {
   }, []);
 
   const handleLocationChange = (e: "near" | "global") => {
-    setSearchParams((prev) => {
-      prev.set(
-        "location",
-        e === "near" ? `${coords?.latitude},${coords?.longitude}` : "global"
-      );
-      return prev;
-    });
+    onChange(
+      e === "near" ? `${coords?.latitude},${coords?.longitude}` : "global"
+    );
   };
 
   return (

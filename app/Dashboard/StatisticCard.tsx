@@ -4,15 +4,17 @@ export default function StatisticCard({
   icon,
   chart,
   delta,
+  deltaLabel = "vs previous",
 }: {
   label: string;
   value?: string | number;
   icon?: React.ReactNode;
   chart?: React.ReactNode;
   delta?: number;
+  deltaLabel?: string;
 }) {
   const deltaSign = Number(delta) > 0 ? "+" : "-";
-  const deltaLabel = `${deltaSign}${Math.abs(Number(delta))}%`;
+  const deltaValue = `${deltaSign}${Math.abs(Number(delta))}%`;
   const deltaClass =
     Number(delta) > 0
       ? "bg-green-100 text-green-600"
@@ -31,9 +33,11 @@ export default function StatisticCard({
         {delta ? (
           <div className="flex items-center gap-2 text-xs">
             <div className={`rounded-lg p-1 font-semibold ${deltaClass}`}>
+              {deltaValue}
+            </div>
+            <div className="text-gray-500 hidden md:block whitespace-nowrap">
               {deltaLabel}
             </div>
-            <div className="text-gray-500 hidden md:block">vs previous</div>
           </div>
         ) : null}
       </div>

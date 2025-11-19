@@ -1,31 +1,31 @@
-import { useSeismicCharts } from "~/hooks/useSeismicCharts";
 import { BarChart, type BarChartProps } from "@mui/x-charts/BarChart";
 import { useEffect, useState } from "react";
-import type { AxisConfig, DatasetElementType } from "@mui/x-charts/internals";
-import type { Earthquake } from "~/types";
+import CONSTANTS from "~/Constants";
 
-export default function EventsByTime({ events }: { events: Earthquake[] }) {
-  const { byTime } = useSeismicCharts(events);
-
-  const [chartData, setChartData] = useState<{
-    series: BarChartProps.Series<DatasetElementType<string | number>>[];
-    dataset: DatasetElementType<string | number>[];
-    xAxis: AxisConfig<"band">[];
-  }>({ series: [], dataset: [], xAxis: [] });
+export default function EventsByTime({
+  data,
+}: {
+  data: { time: string; count: number }[];
+}) {
+  const [chartData, setChartData] = useState<BarChartProps>({
+    series: [],
+    dataset: [],
+    xAxis: [],
+  });
   useEffect(() => {
     setChartData({
-      series: [{ dataKey: "count", label: "Total Events" }],
+      series: [{ dataKey: "count", label: "Events Per Hour" }],
       xAxis: [
         {
           id: "time",
           dataKey: "time",
           scaleType: "band",
           label: "Time",
-        } as AxisConfig<"band">,
+        },
       ],
-      dataset: byTime,
+      dataset: data,
     });
-  }, [byTime]);
+  }, [data]);
   return (
     <div>
       <BarChart
@@ -33,6 +33,8 @@ export default function EventsByTime({ events }: { events: Earthquake[] }) {
         series={chartData.series}
         height={400}
         dataset={chartData.dataset}
+        borderRadius={4}
+        colors={CONSTANTS.COLOR_PALLETTE}
       />
     </div>
   );
