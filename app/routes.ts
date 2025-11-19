@@ -12,7 +12,9 @@ export default [
     route("logout", "routes/Logout.tsx"),
   ]),
   layout("layouts/Authenticated.tsx", [
-    index("routes/Dashboard.tsx"),
+    layout("dashboard/Dashboard.layout.tsx", [
+      index("dashboard/Dashboard.tsx"),
+    ]),
     route("user-settings", "routes/UserSettings.tsx"),
     route("admin-settings", "routes/AdminSettings.tsx"),
   ]),

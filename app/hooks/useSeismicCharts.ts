@@ -27,27 +27,27 @@ export function useSeismicCharts(events: Earthquake[]) {
       region,
       ...data,
     }));
-    const hours = Array.from({ length: 24 }, (_, i) => i++)
-      .map((hour) => hour.toString().padStart(2, "0") + ":00")
-      .map((time) => ({ time, count: 0 }));
-    const sortByHour = (
-      data: Earthquake[]
-    ): { time: string; count: number }[] => {
-      return data.reduce<{ time: string; count: number }[]>(
-        (acc, event) => {
-          // Replace UTC with Z to make it ISO 8601 compliant for Date parsing
-          const time =
-            event.time.getHours().toString().padStart(2, "0") + ":00";
-          const existing = acc.find((item) => item.time === time);
-          if (existing) {
-            existing.count++;
-          } else {
-            acc.push({ time, count: 1 });
-          }
-          return acc;
-        },
-        [...hours]
-      );
+    const sortByHour = (events: Earthquake[]) => {
+      const hourMap = new Map<string, { time: string; count: number }>();
+      for (let i = 0; i < 24; i++) {
+        const hour = i % 12 || 12;
+        const period = i < 12 ? " AM" : " PM";
+        const time = hour + period;
+        hourMap.set(time, { time, count: 0 });
+      }
+
+      events.forEach((event) => {
+        const time = new Date(event.time).toLocaleTimeString("en-US", {
+          hour: "numeric",
+          hour12: true,
+        });
+        const hourData = hourMap.get(time);
+        if (hourData) {
+          hourData.count++;
+        }
+      });
+
+      return Array.from(hourMap.values());
     };
     const byTime = sortByHour(events);
     const totalEvents = events.length;
@@ -59,9 +59,10 @@ export function useSeismicCharts(events: Earthquake[]) {
 
     // Real-time (events in the last minute)
     const now = new Date();
-    const oneMinuteAgo = new Date(now.getTime() - 60 * 1000);
+    const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000);
     const realTimeEvents = events.filter((e) => {
-      return e.time >= oneMinuteAgo && e.time <= now;
+      const eventTime = new Date(e.time);
+      return eventTime >= oneHourAgo && eventTime <= now;
     }).length;
 
     // Most active region

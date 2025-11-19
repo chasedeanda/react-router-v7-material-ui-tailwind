@@ -1,6 +1,3 @@
-import { useQuery } from "@tanstack/react-query";
-import type { Earthquake } from "~/types";
-import { fetchSeismicData } from "~/queries";
 import EventsTable from "~/Dashboard/EventsTable";
 import EventsByTime from "~/Dashboard/EventsByTime";
 import EventsByRegion from "~/Dashboard/EventsByRegion";
@@ -8,36 +5,50 @@ import TotalEventsStatistic from "~/Dashboard/TotalEventsStatistic";
 import AvgMagnitudeStatistic from "~/Dashboard/AvgMagnitudeStatistic";
 import ActiveRegionStatistic from "~/Dashboard/ActiveRegionStatistic";
 import RealTimeStatistic from "~/Dashboard/RealTimeStatistic";
-import { useSearchParams } from "react-router";
 import PeriodFilter from "~/Dashboard/PeriodFilter";
-import DashboardSkeleton from "~/Dashboard/DashboardSkeleton";
 import LocationFilter from "~/Dashboard/LocationFilter";
+import { useEventContext } from "~/context";
+import DashboardSkeleton from "~/Dashboard/DashboardSkeleton";
+import { useSeismicCharts } from "~/hooks/useSeismicCharts";
 
 export default function Dashboard() {
-  const [searchParams] = useSearchParams();
-  const period = searchParams.get("period") || "1";
-  const location = searchParams.get("location");
+  const {
+    events,
+    isLoading,
+    error,
+    updatePeriod,
+    updateLocation,
+    location,
+    period,
+  } = useEventContext();
 
-  const { data, error, isLoading } = useQuery<Earthquake[]>({
-    queryKey: ["fetchSeismicData", { period, location }],
-    queryFn: () => fetchSeismicData({ period, location }),
-  });
   if (isLoading) {
     return <DashboardSkeleton />;
   }
-  if (error || !data) {
+  if (error || !events) {
     return <div>Error loading data: {error?.message}</div>;
   }
-
   const locationLabel = location && location !== "global" ? `Local` : "Global";
   const title = `${locationLabel} Seismic Activity - Past ${period} Day${period === "1" ? "" : "s"}`;
+
+  const { byRegion, byTime, metrics } = useSeismicCharts(events);
+
   return (
     <div className="flex flex-col gap-8">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 *:flex-1">
-        <TotalEventsStatistic events={data} />
-        <AvgMagnitudeStatistic events={data} />
-        <ActiveRegionStatistic events={data} />
-        <RealTimeStatistic events={data} />
+        <TotalEventsStatistic data={metrics.totalEvents} />
+        <AvgMagnitudeStatistic
+          data={metrics.avgMagnitude}
+          trend={metrics.trends.magnitudeTrend}
+        />
+        <ActiveRegionStatistic
+          data={metrics.mostActiveRegion}
+          totalCount={byRegion.length}
+        />
+        <RealTimeStatistic
+          data={metrics.realTimeEvents}
+          trend={metrics.trends.eventTrend}
+        />
       </div>
       <div className="bg-white p-8 rounded-lg border border-gray-200 flex flex-col gap-8">
         <div className="flex flex-col md:flex-row items-start justify-between">
@@ -45,15 +56,15 @@ export default function Dashboard() {
             {title}
           </h2>
           <div className="flex flex-wrap w-full gap-2 md:gap-4 items-center md:justify-end">
-            <LocationFilter />
-            <PeriodFilter />
+            <LocationFilter location={location} onChange={updateLocation} />
+            <PeriodFilter period={period} onChange={updatePeriod} />
           </div>
         </div>
         <div className="flex flex-col md:flex-row gap-8 *:flex-1">
-          <EventsByTime events={data} />
-          <EventsByRegion events={data} />
+          <EventsByTime data={byTime} />
+          <EventsByRegion data={byRegion} />
         </div>
-        <EventsTable events={data} />
+        <EventsTable events={events} />
       </div>
     </div>
   );
