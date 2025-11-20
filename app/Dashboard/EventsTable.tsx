@@ -1,7 +1,12 @@
 import type { Earthquake } from "~/types";
 import { DataGrid, type GridRowsProp, type GridColDef } from "@mui/x-data-grid";
+import React from "react";
 
-export default function EventsTable({ events }: { events: Earthquake[] }) {
+export default React.memo(function EventsTable({
+  events,
+}: {
+  events: Earthquake[];
+}) {
   const eventColumns: Record<keyof Earthquake, string> = {
     id: "ID",
     time: "Event Time",
@@ -24,7 +29,13 @@ export default function EventsTable({ events }: { events: Earthquake[] }) {
 
   return (
     <div>
-      <DataGrid rows={byColumn} columns={columnDef} sx={{ border: 0 }} />
+      <DataGrid
+        rows={byColumn}
+        columns={columnDef}
+        sx={{ border: 0 }}
+        initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+        pageSizeOptions={[10, 25, 50, 100]}
+      />
     </div>
   );
-}
+});

@@ -1,4 +1,6 @@
-export default function StatisticCard({
+import React from "react";
+
+export default React.memo(function StatisticCard({
   label,
   value,
   icon,
@@ -43,4 +45,4 @@ export default function StatisticCard({
       </div>
     </div>
   );
-}
+});

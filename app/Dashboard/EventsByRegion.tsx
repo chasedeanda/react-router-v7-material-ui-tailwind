@@ -1,8 +1,8 @@
 import { BarChart, type BarChartProps } from "@mui/x-charts/BarChart";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import CONSTANTS from "~/Constants";
 
-export default function EventsByRegion({
+export default React.memo(function EventsByRegion({
   data,
 }: {
   data: {
@@ -69,4 +69,4 @@ export default function EventsByRegion({
       )}
     </div>
   );
-}
+});

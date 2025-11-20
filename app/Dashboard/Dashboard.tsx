@@ -22,6 +22,8 @@ export default function Dashboard() {
     period,
   } = useEventContext();
 
+  const { byRegion, byTime, metrics } = useSeismicCharts(events || []);
+
   if (isLoading) {
     return <DashboardSkeleton />;
   }
@@ -29,9 +31,10 @@ export default function Dashboard() {
     return <div>Error loading data: {error?.message}</div>;
   }
   const locationLabel = location && location !== "global" ? `Local` : "Global";
-  const title = `${locationLabel} Seismic Activity - Past ${period} Day${period === "1" ? "" : "s"}`;
-
-  const { byRegion, byTime, metrics } = useSeismicCharts(events);
+  const days = parseInt(period, 10) / 24;
+  const periodLabel =
+    days >= 1 ? `${days} Day${days === 1 ? "" : "s"}` : `Hour`;
+  const title = `${locationLabel} Seismic Activity - Past ${periodLabel}`;
 
   return (
     <div className="flex flex-col gap-8">

@@ -1,8 +1,8 @@
 import { BarChart, type BarChartProps } from "@mui/x-charts/BarChart";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import CONSTANTS from "~/Constants";
 
-export default function EventsByTime({
+export default React.memo(function EventsByTime({
   data,
 }: {
   data: { time: string; count: number }[];
@@ -38,4 +38,4 @@ export default function EventsByTime({
       />
     </div>
   );
-}
+});
