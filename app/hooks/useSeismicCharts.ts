@@ -18,7 +18,7 @@ export function useSeismicCharts(events: Earthquake[]) {
         data[region].totalMagnitude / data[region].count;
       return data;
     }, {});
-    const byRegion: {
+    let byRegion: {
       region: string;
       avgMagnitude: number;
       totalMagnitude: number;
@@ -27,6 +27,10 @@ export function useSeismicCharts(events: Earthquake[]) {
       region,
       ...data,
     }));
+    const totalRegions = byRegion.length;
+    byRegion = byRegion
+      .sort((a, b) => (a.count > b.count ? -1 : 1))
+      .slice(0, 5);
     const sortByHour = (events: Earthquake[]) => {
       const hourMap = new Map<string, { time: string; count: number }>();
       for (let i = 0; i < 24; i++) {
@@ -90,6 +94,7 @@ export function useSeismicCharts(events: Earthquake[]) {
         avgMagnitude,
         realTimeEvents,
         mostActiveRegion,
+        totalRegions,
         trends: {
           eventTrend: sparklineEventTrend,
           magnitudeTrend: sparklineMagnitudeTrend,

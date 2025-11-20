@@ -38,7 +38,7 @@ export default React.memo(function EventsByRegion({
           id: "region",
           dataKey: "region",
           scaleType: "band",
-          label: "Region",
+          label: "Top 5 Active Regions",
         },
       ],
       yAxis: [

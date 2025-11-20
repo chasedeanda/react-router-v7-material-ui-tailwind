@@ -46,7 +46,7 @@ export default function Dashboard() {
         />
         <ActiveRegionStatistic
           data={metrics.mostActiveRegion}
-          totalCount={byRegion.length}
+          totalCount={metrics.totalRegions}
         />
         <RealTimeStatistic
           data={metrics.realTimeEvents}

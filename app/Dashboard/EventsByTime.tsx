@@ -20,7 +20,7 @@ export default React.memo(function EventsByTime({
           id: "time",
           dataKey: "time",
           scaleType: "band",
-          label: "Time",
+          label: "Time of Day",
         },
       ],
       dataset: data,
