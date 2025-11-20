@@ -10,8 +10,10 @@ import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import MiscellaneousServicesOutlinedIcon from "@mui/icons-material/MiscellaneousServicesOutlined";
 import { Divider } from "@mui/material";
+import { useUserContext } from "~/context";
 
 export default function AppHeader() {
+  const user = useUserContext();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -50,7 +52,7 @@ export default function AppHeader() {
           }}
         ></div>
         <div className="flex items-center text-sm gap-1 text-gray-600">
-          <div>User Name</div>
+          <div>{user?.email}</div>
           <KeyboardArrowDownOutlinedIcon />
         </div>
       </div>
