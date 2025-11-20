@@ -5,11 +5,12 @@ import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import { useMutation } from "@tanstack/react-query";
 import type { User } from "~/types";
+import type { FormEvent, FormEventHandler } from "react";
 
 export default function LoginForm() {
   const navigate = useNavigate();
   const mutation = useMutation({
-    mutationFn: (event) => {
+    mutationFn: async (event: FormEvent) => {
       event.preventDefault();
       // return fetch('/api', new FormData(event.target));
       // simulate API call here
@@ -18,7 +19,8 @@ export default function LoginForm() {
         .value;
       const user: User = {
         id: 1,
-        name: email,
+        name: email.split("@")[0],
+        email: email,
         authToken: Date.now().toString(),
       };
       // Set user auth cookie
@@ -30,9 +32,14 @@ export default function LoginForm() {
     },
   });
 
+  const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault();
+    mutation.mutate(e);
+  };
+
   return (
     <div className="">
-      <Form onSubmit={mutation.mutate}>
+      <Form onSubmit={handleSubmit}>
         <div className="flex flex-col gap-4">
           <div className="flex gap-4">
             <TextField

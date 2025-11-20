@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import type { Earthquake, User } from "~/types";
 
 export const UserContext = createContext<User | null>(null);
+export const useUserContext = () => useContext(UserContext);
 
 export const EventContext = createContext<{
   events: Earthquake[];

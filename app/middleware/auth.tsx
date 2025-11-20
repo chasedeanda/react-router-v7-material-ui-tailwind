@@ -13,5 +13,6 @@ export const requireAuth = ({ request }: { request: Request }) => {
     throw redirect(`/login`);
   }
 
-  return null;
+  // Return user for context provider
+  return { user };
 };
