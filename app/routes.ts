@@ -15,8 +15,8 @@ export default [
     layout("dashboard/Dashboard.layout.tsx", [
       index("dashboard/Dashboard.tsx"),
     ]),
-    route("user-settings", "routes/UserSettings.tsx"),
-    route("admin-settings", "routes/AdminSettings.tsx"),
+    route("user-settings", "Admin/UserSettings.tsx"),
+    route("admin-settings", "Admin/AdminSettings.tsx"),
   ]),
   route("*", "routes/404.tsx"),
 ] satisfies RouteConfig;

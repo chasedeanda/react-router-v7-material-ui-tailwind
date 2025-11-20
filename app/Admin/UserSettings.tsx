@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Box, TextField, Button } from "@mui/material";
+import { useUserContext } from "~/context";
 
 export default function UserSettings() {
+  const user = useUserContext();
+
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
+    name: user?.name,
+    email: user?.email,
   });
 
   const handleChange = (e) => {

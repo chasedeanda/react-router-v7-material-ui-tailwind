@@ -1,4 +1,9 @@
-export type User = { id: number; name: string; authToken: string };
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+  authToken: string;
+};
 export type Earthquake = {
   id: string;
   magnitude: number;
