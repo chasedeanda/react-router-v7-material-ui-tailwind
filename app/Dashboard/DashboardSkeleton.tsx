@@ -29,12 +29,35 @@ export default function DashboardSkeleton() {
           animation="wave"
         />
       </div>
-      <Skeleton
-        variant="rectangular"
-        width={"100%"}
-        height={800}
-        animation="wave"
-      />
+      <div className="flex gap-8">
+        <Skeleton
+          variant="rectangular"
+          width={"100%"}
+          height={445}
+          animation="wave"
+        />
+        <Skeleton
+          variant="rectangular"
+          width={"100%"}
+          height={445}
+          animation="wave"
+        />
+      </div>
+      <div className="grid grid-cols-3 gap-8">
+        <Skeleton
+          variant="rectangular"
+          width={"100%"}
+          height={445}
+          animation="wave"
+          className="col-span-2"
+        />
+        <Skeleton
+          variant="rectangular"
+          width={"100%"}
+          height={445}
+          animation="wave"
+        />
+      </div>
     </div>
   );
 }

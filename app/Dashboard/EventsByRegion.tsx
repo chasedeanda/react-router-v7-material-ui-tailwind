@@ -1,6 +1,8 @@
 import { BarChart, type BarChartProps } from "@mui/x-charts/BarChart";
 import React, { useEffect, useState } from "react";
 import CONSTANTS from "~/Constants";
+import ChartActions from "./ChartActions";
+import { ChartsGrid } from "@mui/x-charts";
 
 export default React.memo(function EventsByRegion({
   data,
@@ -18,10 +20,20 @@ export default React.memo(function EventsByRegion({
     xAxis: [],
   });
   useEffect(() => {
-    const totalMagnitude = data.map((region) => region.totalMagnitude);
+    if (!data || data.length === 0) {
+      setChartData({
+        series: [],
+        dataset: [],
+        xAxis: [],
+        yAxis: [],
+      });
+      return;
+    }
+    const top5Regions = data.slice(0, 5);
+    const totalMagnitude = top5Regions.map((region) => region.totalMagnitude);
     const avgTotalMagnitude =
       totalMagnitude.reduce((sum, n) => sum + n, 0) / totalMagnitude.length;
-    const limitedData = data.map((d) => ({
+    const limitedData = top5Regions.map((d) => ({
       ...d,
       totalMagnitude: Math.min(d.totalMagnitude, avgTotalMagnitude),
       avgMagnitude: Math.min(d.avgMagnitude, avgTotalMagnitude),
@@ -38,7 +50,7 @@ export default React.memo(function EventsByRegion({
           id: "region",
           dataKey: "region",
           scaleType: "band",
-          label: "Top 5 Active Regions",
+          label: "",
         },
       ],
       yAxis: [
@@ -53,7 +65,11 @@ export default React.memo(function EventsByRegion({
   return (
     <div>
       {chartData.dataset && chartData.dataset.length > 0 ? (
-        <div>
+        <div className="py-4">
+          <div className="flex items-center justify-between px-4">
+            <div className="text-lg font-semibold">Top 5 Active Regions</div>
+            <ChartActions />
+          </div>
           <BarChart
             xAxis={chartData.xAxis}
             yAxis={chartData.yAxis}
@@ -62,7 +78,27 @@ export default React.memo(function EventsByRegion({
             height={400}
             borderRadius={4}
             colors={CONSTANTS.COLOR_PALLETTE}
-          />
+            margin={{ top: 20, left: 40, right: 40, bottom: 55 }}
+            slotProps={{
+              legend: {
+                position: { vertical: "bottom", horizontal: "left" }, // move to bottom
+                labelStyle: {
+                  fontSize: 12, // smaller font
+                },
+                itemMarkWidth: 10, // smaller mark
+                itemMarkHeight: 10, // smaller mark
+              },
+            }}
+            sx={{
+              // Make legend markers circular instead of squares:
+              "& .MuiChartsLegend-mark": {
+                rx: 5,
+                ry: 5,
+              },
+            }}
+          >
+            <ChartsGrid horizontal />
+          </BarChart>
         </div>
       ) : (
         <div>No data available for Events by Region</div>
