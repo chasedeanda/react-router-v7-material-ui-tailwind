@@ -32,65 +32,70 @@ export default function AppHeader() {
   const menuItemClasses = `rounded-lg p-2 flex items-center gap-2 text-sm w-full cursor-pointer text-gray-600 hover:text-gray-700 hover:bg-gray-100`;
 
   return (
-    <header className="sticky top-0 flex w-full bg-white border-gray-200 z-99999 md:border-b py-2 px-8 justify-end place-items-center">
-      <div className="p-4 rounded-full flex items-center justify-center text-gray-500 text-sm gap-2 hover:bg-gray-100 cursor-pointer">
-        <Badge variant="dot" color="secondary">
-          <NotificationsOutlinedIcon className=" w-10 h-10" />
-        </Badge>
+    <header className="sticky top-0 flex w-full bg-white border-gray-200 z-1 md:border-b py-2 px-8 justify-between items-center">
+      <div>
+        <div id="headerPortal"></div>
       </div>
-      <div
-        className="p-4 py-2 rounded-full flex items-center text-sm gap-2 hover:bg-gray-100 cursor-pointer"
-        onClick={handleClick}
-      >
-        <div
-          className="rounded-full w-10 h-10 bg-no-repeat bg-center"
-          style={{
-            backgroundImage: `url(${ProfilePhoto})`,
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: "center",
-            backgroundSize: "cover",
-          }}
-        ></div>
-        <div className="flex items-center text-sm gap-1 text-gray-600">
-          <div>{user?.email}</div>
-          <KeyboardArrowDownOutlinedIcon />
+      <div className="flex items-center">
+        <div className="p-4 rounded-full flex items-center justify-center text-gray-500 text-sm gap-2 hover:bg-gray-100 cursor-pointer">
+          <Badge variant="dot" color="secondary">
+            <NotificationsOutlinedIcon className=" w-10 h-10" />
+          </Badge>
         </div>
+        <div
+          className="p-4 py-2 rounded-full flex items-center text-sm gap-2 hover:bg-gray-100 cursor-pointer"
+          onClick={handleClick}
+        >
+          <div
+            className="rounded-full w-10 h-10 bg-no-repeat bg-center"
+            style={{
+              backgroundImage: `url(${ProfilePhoto})`,
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "center",
+              backgroundSize: "cover",
+            }}
+          ></div>
+          <div className="flex items-center text-sm gap-1 text-gray-600">
+            <div>{user?.email}</div>
+            <KeyboardArrowDownOutlinedIcon />
+          </div>
+        </div>
+        <Menu
+          id="basic-menu"
+          anchorEl={anchorEl}
+          open={open}
+          onClose={handleClose}
+          transformOrigin={{ horizontal: "right", vertical: "top" }}
+          anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+          slotProps={{
+            paper: {
+              sx: { minWidth: 170 },
+            },
+          }}
+        >
+          <MenuItem onClick={() => handleClose("/user-settings")}>
+            <div className={menuItemClasses}>
+              <AccountCircleOutlinedIcon />
+              Settings
+            </div>
+          </MenuItem>
+          <MenuItem onClick={() => handleClose("/admin-settings")}>
+            <div className={menuItemClasses}>
+              <MiscellaneousServicesOutlinedIcon />
+              Admin
+            </div>
+          </MenuItem>
+          <Divider />
+          <MenuItem>
+            <Form method="post" action="/logout">
+              <button type="submit" className={menuItemClasses}>
+                <LogoutOutlinedIcon />
+                Logout
+              </button>
+            </Form>
+          </MenuItem>
+        </Menu>
       </div>
-      <Menu
-        id="basic-menu"
-        anchorEl={anchorEl}
-        open={open}
-        onClose={handleClose}
-        transformOrigin={{ horizontal: "right", vertical: "top" }}
-        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
-        slotProps={{
-          paper: {
-            sx: { minWidth: 170 },
-          },
-        }}
-      >
-        <MenuItem onClick={() => handleClose("/user-settings")}>
-          <div className={menuItemClasses}>
-            <AccountCircleOutlinedIcon />
-            Settings
-          </div>
-        </MenuItem>
-        <MenuItem onClick={() => handleClose("/admin-settings")}>
-          <div className={menuItemClasses}>
-            <MiscellaneousServicesOutlinedIcon />
-            Admin
-          </div>
-        </MenuItem>
-        <Divider />
-        <MenuItem>
-          <Form method="post" action="/logout">
-            <button type="submit" className={menuItemClasses}>
-              <LogoutOutlinedIcon />
-              Logout
-            </button>
-          </Form>
-        </MenuItem>
-      </Menu>
     </header>
   );
 }
