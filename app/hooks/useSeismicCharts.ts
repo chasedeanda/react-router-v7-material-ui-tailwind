@@ -1,36 +1,17 @@
 import { useMemo } from "react";
 import type { Earthquake } from "~/types";
 
+export type ByRegion = {
+  region: string;
+  avgMagnitude: number;
+  totalMagnitude: number;
+  count: number;
+  trend: number[];
+  events: Earthquake[];
+};
+
 export function useSeismicCharts(events: Earthquake[]) {
   return useMemo(() => {
-    const regionData = events.reduce<{
-      [k: string]: {
-        avgMagnitude: number;
-        totalMagnitude: number;
-        count: number;
-      };
-    }>((data, event) => {
-      const { region, magnitude } = event;
-      data[region] ??= { avgMagnitude: 0, totalMagnitude: 0, count: 0 };
-      data[region].count++;
-      data[region].totalMagnitude += magnitude;
-      data[region].avgMagnitude =
-        data[region].totalMagnitude / data[region].count;
-      return data;
-    }, {});
-    let byRegion: {
-      region: string;
-      avgMagnitude: number;
-      totalMagnitude: number;
-      count: number;
-    }[] = Object.entries(regionData).map(([region, data]) => ({
-      region,
-      ...data,
-    }));
-    const totalRegions = byRegion.length;
-    byRegion = byRegion
-      .sort((a, b) => (a.count > b.count ? -1 : 1))
-      .slice(0, 5);
     const sortByHour = (events: Earthquake[]) => {
       const hourMap = new Map<string, { time: string; count: number }>();
       for (let i = 0; i < 24; i++) {
@@ -60,6 +41,34 @@ export function useSeismicCharts(events: Earthquake[]) {
       events.length > 0
         ? events.reduce((sum, e) => sum + e.magnitude, 0) / events.length
         : 0;
+
+    const regionData = events.reduce<{
+      [k: string]: ByRegion;
+    }>((data, event) => {
+      const { region, magnitude } = event;
+      data[region] ??= {
+        region: "",
+        avgMagnitude: 0,
+        totalMagnitude: 0,
+        count: 0,
+        events: [],
+        trend: [],
+      };
+      data[region].region = region;
+      data[region].count++;
+      data[region].totalMagnitude += magnitude;
+      data[region].avgMagnitude =
+        data[region].totalMagnitude / data[region].count;
+      data[region].events.push(event);
+      data[region].trend.push(event.magnitude);
+      return data;
+    }, {});
+    const byRegion: ByRegion[] = Object.entries(regionData)
+      .map((entry) => ({
+        ...entry[1],
+        trend: sortByHour(entry[1].events).map((event) => event.count),
+      }))
+      .sort((a: ByRegion, b: ByRegion) => (a.count > b.count ? -1 : 1));
 
     // Real-time (events in the last minute)
     const now = new Date();
@@ -94,7 +103,6 @@ export function useSeismicCharts(events: Earthquake[]) {
         avgMagnitude,
         realTimeEvents,
         mostActiveRegion,
-        totalRegions,
         trends: {
           eventTrend: sparklineEventTrend,
           magnitudeTrend: sparklineMagnitudeTrend,
