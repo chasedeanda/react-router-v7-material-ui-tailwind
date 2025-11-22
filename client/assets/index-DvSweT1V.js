@@ -1,0 +1,1 @@
+import{r as t}from"./chunk-UIGDSWPH-Ds5bzilA.js";const e=t.createContext(null),s=()=>t.useContext(e),o=t.createContext({events:[],isLoading:!1,error:null,period:"1",location:"global",updatePeriod:()=>{},updateLocation:()=>{}}),a=()=>t.useContext(o);export{o as E,e as U,a,s as u};
