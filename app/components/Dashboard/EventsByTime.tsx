@@ -59,6 +59,7 @@ export default React.memo(function EventsByTime({
             stroke: "#e0e0e0",
           },
         }}
+        data-testid="events-by-time"
       />
     </div>
   );

@@ -51,6 +51,7 @@ export default function LocationFilter({
               : "bg-white!"
           }
           onClick={() => handleLocationChange("near")}
+          data-testid="location-near"
         >
           <RoomIcon className="mr-1" />
           <span className="hidden md:block whitespace-nowrap">Near Me</span>
@@ -62,6 +63,7 @@ export default function LocationFilter({
               : "bg-white!"
           }
           onClick={() => handleLocationChange("global")}
+          data-testid="location-global"
         >
           <PublicIcon className="mr-1" />
           <span className="hidden md:block">Global</span>
