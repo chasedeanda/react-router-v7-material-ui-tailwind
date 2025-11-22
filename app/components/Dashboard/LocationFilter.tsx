@@ -53,7 +53,7 @@ export default function LocationFilter({
           onClick={() => handleLocationChange("near")}
         >
           <RoomIcon className="mr-1" />
-          Near Me
+          <span className="hidden md:block whitespace-nowrap">Near Me</span>
         </Button>
         <Button
           className={
@@ -64,7 +64,7 @@ export default function LocationFilter({
           onClick={() => handleLocationChange("global")}
         >
           <PublicIcon className="mr-1" />
-          Global
+          <span className="hidden md:block">Global</span>
         </Button>
       </ButtonGroup>
     </div>

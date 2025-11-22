@@ -12,8 +12,8 @@ export const loader: LoaderFunction = async ({
 }: {
   request: Request;
 }) => {
-  const user = await requireAuth({ request });
-  return user;
+  const userData = await requireAuth({ request });
+  return userData;
 };
 
 export default function Authenticated() {

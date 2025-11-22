@@ -9,7 +9,7 @@ import { Form, useNavigate } from "react-router";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import MiscellaneousServicesOutlinedIcon from "@mui/icons-material/MiscellaneousServicesOutlined";
-import { Divider } from "@mui/material";
+import { Avatar, Divider } from "@mui/material";
 import { useUserContext } from "~/context";
 
 export default function AppHeader() {
@@ -32,7 +32,7 @@ export default function AppHeader() {
   const menuItemClasses = `rounded-lg p-2 flex items-center gap-2 text-sm w-full cursor-pointer text-gray-600 hover:text-gray-700 hover:bg-gray-100`;
 
   return (
-    <header className="sticky top-0 flex w-full bg-white border-gray-200 z-1 md:border-b py-2 px-8 justify-between items-center">
+    <header className="sticky top-0 flex w-full bg-white border-gray-100 z-1 md:border-b py-2 px-8 justify-between items-center border-b">
       <div>
         <div id="headerPortal"></div>
       </div>
@@ -46,17 +46,9 @@ export default function AppHeader() {
           className="p-4 py-2 rounded-full flex items-center text-sm gap-2 hover:bg-gray-100 cursor-pointer"
           onClick={handleClick}
         >
-          <div
-            className="rounded-full w-10 h-10 bg-no-repeat bg-center"
-            style={{
-              backgroundImage: `url(${ProfilePhoto})`,
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-              backgroundSize: "cover",
-            }}
-          ></div>
+          <Avatar src={ProfilePhoto} />
           <div className="flex items-center text-sm gap-1 text-gray-600">
-            <div>{user?.email}</div>
+            <div className="hidden md:block">{user?.email}</div>
             <KeyboardArrowDownOutlinedIcon />
           </div>
         </div>

@@ -43,7 +43,7 @@ export default function Dashboard() {
         <h1 className="text-xl font-semibold">{title}</h1>
       </div>
       <HeaderPortal>
-        <div className="flex flex-wrap w-full gap-2 md:gap-4 items-center md:justify-end">
+        <div className="flex w-full gap-2 md:gap-4 items-center md:justify-end">
           <LocationFilter location={location} onChange={updateLocation} />
           <PeriodFilter period={period} onChange={updatePeriod} />
         </div>
@@ -76,8 +76,8 @@ export default function Dashboard() {
               <EventsByRegion data={byRegion} />
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-8">
-            <div className="col-span-2 bg-white border border-gray-200 rounded-lg pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="md:col-span-2 bg-white border border-gray-200 rounded-lg pt-4">
               <EventsTable events={events} />
             </div>
             <div className=" bg-white border border-gray-200 rounded-lg pt-4">
