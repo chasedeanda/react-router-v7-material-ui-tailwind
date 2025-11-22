@@ -7,7 +7,7 @@ export default function Login() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-gray-900 text-4xl font-semibold mb-1">Log In</h1>
+        <h1 className="text-gray-900 text-4xl font-semibold mb-1">LogIn</h1>
         <p className="text-gray-400 text-sm">
           Enter your email and password to sign in!
         </p>
