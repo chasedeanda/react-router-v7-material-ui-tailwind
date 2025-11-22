@@ -1,4 +1,4 @@
-import StatisticCard from "~/Dashboard/StatisticCard";
+import StatisticCard from "~/components/Dashboard/StatisticCard";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 
 export default function TotalEventsStatistic({ data }: { data: number }) {

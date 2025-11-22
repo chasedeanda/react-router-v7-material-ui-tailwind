@@ -1,21 +1,27 @@
-import Button from '@mui/material/Button';
-import { Form, useNavigate } from 'react-router';
-import TextField from '@mui/material/TextField';
-import { useMutation } from '@tanstack/react-query';
+import Button from "@mui/material/Button";
+import { Form, useNavigate } from "react-router";
+import TextField from "@mui/material/TextField";
+import { useMutation } from "@tanstack/react-query";
+import type { FormEvent, FormEventHandler } from "react";
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
   const mutation = useMutation({
-    mutationFn: (event) => {
+    mutationFn: async (event: FormEvent) => {
       event.preventDefault();
       // simulate API call here
-      navigate('/login');
+      navigate("/login");
     },
   });
 
+  const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault();
+    mutation.mutate(e);
+  };
+
   return (
     <div className="">
-      <Form onSubmit={mutation.mutate}>
+      <Form onSubmit={handleSubmit}>
         <div className="flex flex-col gap-4">
           <div className="flex gap-4">
             <TextField

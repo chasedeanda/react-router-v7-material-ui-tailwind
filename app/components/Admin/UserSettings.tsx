@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { TextField, Button, Avatar } from "@mui/material";
 import { useUserContext } from "~/context";
 import { Form } from "react-router";
@@ -26,7 +26,7 @@ export default function UserSettings() {
     email: user?.email,
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prevState) => ({
       ...prevState,
@@ -34,7 +34,7 @@ export default function UserSettings() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     console.log(formData);
     // Add form submission logic here

@@ -1,4 +1,4 @@
-import StatisticCard from "~/Dashboard/StatisticCard";
+import StatisticCard from "~/components/Dashboard/StatisticCard";
 import TrendChart from "./TrendChart";
 import BrokenImageOutlinedIcon from "@mui/icons-material/BrokenImageOutlined";
 

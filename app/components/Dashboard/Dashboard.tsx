@@ -1,17 +1,17 @@
-import EventsTable from "~/Dashboard/EventsTable";
-import EventsByTime from "~/Dashboard/EventsByTime";
-import EventsByRegion from "~/Dashboard/EventsByRegion";
-import TotalEventsStatistic from "~/Dashboard/TotalEventsStatistic";
-import AvgMagnitudeStatistic from "~/Dashboard/AvgMagnitudeStatistic";
-import ActiveRegionStatistic from "~/Dashboard/ActiveRegionStatistic";
-import RealTimeStatistic from "~/Dashboard/RealTimeStatistic";
-import PeriodFilter from "~/Dashboard/PeriodFilter";
-import LocationFilter from "~/Dashboard/LocationFilter";
+import EventsTable from "~/components/Dashboard/EventsTable";
+import EventsByTime from "~/components/Dashboard/EventsByTime";
+import EventsByRegion from "~/components/Dashboard/EventsByRegion";
+import TotalEventsStatistic from "~/components/Dashboard/TotalEventsStatistic";
+import AvgMagnitudeStatistic from "~/components/Dashboard/AvgMagnitudeStatistic";
+import ActiveRegionStatistic from "~/components/Dashboard/ActiveRegionStatistic";
+import RealTimeStatistic from "~/components/Dashboard/RealTimeStatistic";
+import PeriodFilter from "~/components/Dashboard/PeriodFilter";
+import LocationFilter from "~/components/Dashboard/LocationFilter";
 import { useEventContext } from "~/context";
-import DashboardSkeleton from "~/Dashboard/DashboardSkeleton";
+import DashboardSkeleton from "~/components/Dashboard/DashboardSkeleton";
 import { useSeismicCharts } from "~/hooks/useSeismicCharts";
-import RegionsTable from "~/Dashboard/RegionsTable";
-import { HeaderPortal } from "~/AppHeader/HeaderPortal";
+import RegionsTable from "~/components/Dashboard/RegionsTable";
+import { HeaderPortal } from "~/components/AppHeader/HeaderPortal";
 import StarIcon from "@mui/icons-material/Star";
 
 export default function Dashboard() {

@@ -1,6 +1,6 @@
-import { Link } from 'react-router';
-import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
-import ForgotPasswordForm from '~/ForgotPasswordForm/ForgotPasswordForm';
+import { Link } from "react-router";
+import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
+import ForgotPasswordForm from "~/components/ForgotPassword/ForgotPasswordForm";
 
 export default function ForgotPassword() {
   return (
@@ -10,7 +10,7 @@ export default function ForgotPassword() {
           Forgot Your Password?
         </h1>
         <p className="text-gray-500 text-sm">
-          Enter the email address linked to your account, and we'll send you a
+          Enter the email address linked to your account, and we will send you a
           link to reset your password.
         </p>
       </div>

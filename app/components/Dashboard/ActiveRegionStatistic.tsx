@@ -1,4 +1,4 @@
-import StatisticCard from "~/Dashboard/StatisticCard";
+import StatisticCard from "~/components/Dashboard/StatisticCard";
 import ExploreOutlinedIcon from "@mui/icons-material/ExploreOutlined";
 
 export default function ActiveRegionStatistic({

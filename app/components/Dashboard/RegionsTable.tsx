@@ -53,7 +53,7 @@ export default React.memo(function TrendsByRegion({
   });
 
   return (
-    <div>
+    <div className="h-full pb-8">
       <div className="flex items-center justify-between px-4">
         <h3 className="text-lg font-semibold">Regions</h3>
         <ChartActions />

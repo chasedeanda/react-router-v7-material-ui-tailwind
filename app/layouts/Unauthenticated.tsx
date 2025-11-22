@@ -1,7 +1,7 @@
 import { Outlet } from "react-router";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import TopographyIcon from "~/assets/topography.svg";
-import Logo from "~/Sidebar/Logo";
+import Logo from "~/components/Sidebar/Logo";
 
 export default function UnauthenticatedLayout() {
   return (

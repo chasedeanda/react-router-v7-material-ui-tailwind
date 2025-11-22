@@ -1,4 +1,4 @@
-import StatisticCard from "~/Dashboard/StatisticCard";
+import StatisticCard from "~/components/Dashboard/StatisticCard";
 import TrendChart from "./TrendChart";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 

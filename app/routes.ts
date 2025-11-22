@@ -7,16 +7,16 @@ import {
 
 export default [
   layout("layouts/Unauthenticated.tsx", [
-    route("login", "routes/Login.tsx"),
-    route("forgot-password", "routes/ForgotPassword.tsx"),
-    route("logout", "routes/Logout.tsx"),
+    route("login", "components/Login/Login.tsx"),
+    route("forgot-password", "components/ForgotPassword/ForgotPassword.tsx"),
+    route("logout", "components/Login/Logout.tsx"),
   ]),
   layout("layouts/Authenticated.tsx", [
-    layout("dashboard/Dashboard.layout.tsx", [
-      index("dashboard/Dashboard.tsx"),
+    layout("components/Dashboard/Dashboard.layout.tsx", [
+      index("components/Dashboard/Dashboard.tsx"),
     ]),
-    route("user-settings", "Admin/UserSettings.tsx"),
-    route("admin-settings", "Admin/AdminSettings.tsx"),
+    route("user-settings", "components/Admin/UserSettings.tsx"),
+    route("admin-settings", "components/Admin/AdminSettings.tsx"),
   ]),
-  route("*", "routes/404.tsx"),
+  route("*", "components/404.tsx"),
 ] satisfies RouteConfig;

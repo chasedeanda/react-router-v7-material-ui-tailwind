@@ -1,20 +1,23 @@
 // Inspired by https://react-demo.tailadmin.com/analytics
-import { Outlet } from "react-router";
-import Sidebar from "~/Sidebar/Sidebar";
-import AppHeader from "~/AppHeader/AppHeader";
+import { Outlet, type LoaderFunction } from "react-router";
+import Sidebar from "~/components/Sidebar/Sidebar";
+import AppHeader from "~/components/AppHeader/AppHeader";
 import { requireAuth } from "~/middleware/auth";
 import { UserProvider } from "~/context/UserProvider";
-import { useEffect, useState } from "react";
-import type { User } from "~/types";
+import { useLoaderData } from "react-router";
+
+// Check for user auth on each page load
+export const loader: LoaderFunction = async ({
+  request,
+}: {
+  request: Request;
+}) => {
+  const user = await requireAuth({ request });
+  return user;
+};
 
 export default function Authenticated() {
-  const [user, setUser] = useState<User | null>(null);
-  useEffect(() => {
-    (async () => {
-      const user = await requireAuth();
-      setUser(user.user);
-    })();
-  }, []);
+  const { user } = useLoaderData();
   return (
     <UserProvider user={user}>
       <main>
