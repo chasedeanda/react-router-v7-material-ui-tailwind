@@ -2,7 +2,7 @@ import { BarChart, type BarChartProps } from "@mui/x-charts/BarChart";
 import React, { useEffect, useState } from "react";
 import CONSTANTS from "~/Constants";
 import ChartActions from "./ChartActions";
-import { ChartsGrid } from "@mui/x-charts";
+import { chartsGridClasses } from "@mui/x-charts/ChartsGrid";
 
 export default React.memo(function EventsByTime({
   data,
@@ -13,8 +13,15 @@ export default React.memo(function EventsByTime({
     series: [],
     dataset: [],
     xAxis: [],
+    yAxis: [],
   });
   useEffect(() => {
+    const max = data.reduce((max, e) => {
+      if (e.count > max) {
+        max = e.count;
+      }
+      return max;
+    }, 0);
     setChartData({
       series: [{ dataKey: "count", label: "Events Per Hour" }],
       xAxis: [
@@ -25,6 +32,7 @@ export default React.memo(function EventsByTime({
           label: "",
         },
       ],
+      yAxis: [{ min: 0, max: max + 2 }],
       dataset: data,
     });
   }, [data]);
@@ -36,6 +44,7 @@ export default React.memo(function EventsByTime({
       </div>
       <BarChart
         xAxis={chartData.xAxis}
+        yAxis={chartData.yAxis}
         series={chartData.series}
         height={400}
         dataset={chartData.dataset}
@@ -43,9 +52,14 @@ export default React.memo(function EventsByTime({
         margin={{ top: 20, left: 40, right: 40, bottom: 40 }}
         colors={CONSTANTS.COLOR_PALLETTE}
         slotProps={{ legend: { hidden: true } }}
-      >
-        <ChartsGrid horizontal stroke="#e0e0e0" strokeDasharray="4 4" behind />
-      </BarChart>
+        grid={{ horizontal: true }}
+        sx={{
+          [`& .${chartsGridClasses.line}`]: {
+            strokeDasharray: "4 4",
+            stroke: "#e0e0e0",
+          },
+        }}
+      />
     </div>
   );
 });

@@ -2,7 +2,7 @@ import { BarChart, type BarChartProps } from "@mui/x-charts/BarChart";
 import React, { useEffect, useState } from "react";
 import CONSTANTS from "~/Constants";
 import ChartActions from "./ChartActions";
-import { ChartsGrid } from "@mui/x-charts";
+import { chartsGridClasses } from "@mui/x-charts/ChartsGrid";
 
 export default React.memo(function EventsByRegion({
   data,
@@ -95,10 +95,13 @@ export default React.memo(function EventsByRegion({
                 rx: 5,
                 ry: 5,
               },
+              [`& .${chartsGridClasses.line}`]: {
+                strokeDasharray: "4 4",
+                stroke: "#e0e0e0",
+              },
             }}
-          >
-            <ChartsGrid horizontal />
-          </BarChart>
+            grid={{ horizontal: true }}
+          />
         </div>
       ) : (
         <div>No data available for Events by Region</div>
