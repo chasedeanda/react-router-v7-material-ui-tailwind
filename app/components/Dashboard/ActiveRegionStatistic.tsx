@@ -15,6 +15,7 @@ export default function ActiveRegionStatistic({
       icon={<ExploreOutlinedIcon />}
       delta={1}
       deltaLabel={`of ${totalCount}`}
+      data-testid="active-region"
     />
   );
 }

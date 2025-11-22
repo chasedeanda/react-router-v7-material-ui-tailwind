@@ -15,6 +15,7 @@ export default function RealTimeEvents({
       value={data}
       icon={<TrendingUpIcon />}
       chart={<TrendChart data={trend} />}
+      data-testid="real-time"
     />
   );
 }

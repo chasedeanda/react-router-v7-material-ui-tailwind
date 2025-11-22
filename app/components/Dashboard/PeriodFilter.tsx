@@ -18,6 +18,7 @@ export default function PeriodFilter({
       value={period}
       onChange={(e) => handlePeriodChange(e)}
       className="rounded-lg bg-white"
+      data-testid="period-select"
     >
       <MenuItem value="1" className={menuItemClasses}>
         Past Hour

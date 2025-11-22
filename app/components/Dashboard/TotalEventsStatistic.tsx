@@ -9,6 +9,7 @@ export default function TotalEventsStatistic({ data }: { data: number }) {
       value={data}
       icon={<WarningAmberOutlinedIcon />}
       delta={delta}
+      data-testid="total-events"
     />
   );
 }

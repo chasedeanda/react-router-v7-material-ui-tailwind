@@ -101,6 +101,7 @@ export default React.memo(function EventsByRegion({
               },
             }}
             grid={{ horizontal: true }}
+            data-testid="events-by-region"
           />
         </div>
       ) : (

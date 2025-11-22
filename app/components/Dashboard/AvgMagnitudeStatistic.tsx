@@ -15,6 +15,7 @@ export default function AvgMagnitudeStatistic({
       value={data.toFixed(2)}
       icon={<BrokenImageOutlinedIcon />}
       chart={<TrendChart data={trend} />}
+      data-testid="avg-magnitude"
     />
   );
 }
