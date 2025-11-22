@@ -6,5 +6,5 @@ export default {
   future: {
     v8_middleware: true,
   },
-  ssr: false,
+  ssr: true,
 } satisfies Config;
